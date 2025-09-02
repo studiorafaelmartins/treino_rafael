@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Treino - Rafael Toretto</title>
+
+  <style>
+    /* Fundo com degradê preto para cinza escuro */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #000000, #1a1a1a);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Container de vidro */
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(10, 10, 30, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 50, 0.4);
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #00aaff;
+    }
+
+    .accordion {
+      background: rgba(0, 0, 30, 0.6);
+      border: none;
+      outline: none;
+      width: 100%;
+      text-align: left;
+      padding: 15px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      margin: 10px 0;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .accordion:hover {
+      background: rgba(0, 0, 50, 0.8);
+    }
+
+    .accordion::after {
+      content: '\25BC'; /* seta para baixo */
+      font-size: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .accordion.active::after {
+      transform: rotate(180deg); /* gira seta */
+    }
+
+    .panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+      background: rgba(0, 0, 20, 0.5);
+      margin-top: -5px;
+      border-radius: 0 0 12px 12px;
+      padding: 0 15px;
+    }
+
+    .panel ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 15px 0;
+    }
+
+    .panel li {
+      margin: 5px 0;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Treino Rafael Toretto</h1>
+
+    <!-- Treino 1 -->
+    <button class="accordion">Treino 1 - Peito e Bíceps</button>
+    <div class="panel">
+      <ul>
+        <li>Supino reto</li>
+        <li>Crucifixo 35°</li>
+        <li>Vooado</li>
+        <li>Cross over Polia alta drop</li>
+        <li>Rosca direta</li>
+        <li>Rosca unilateral Scott drop</li>
+        <li>Double bíceps</li>
+      </ul>
+    </div>
+
+    <!-- Treino 2 -->
+    <button class="accordion">Treino 2 - Costas e Tríceps</button>
+    <div class="panel">
+      <ul>
+        <li>Pulley frente com triângulo</li>
+        <li>Pulley frente barra neutra</li>
+        <li>Remada curvada pronada</li>
+        <li>Remada supinada polia alta</li>
+        <li>Tríceps Cross</li>
+        <li>Tríceps francês</li>
+        <li>Tríceps inverso unilateral</li>
+      </ul>
+    </div>
+
+    <!-- Treino 3 -->
+    <button class="accordion">Treino 3 - Pernas</button>
+    <div class="panel">
+      <ul>
+        <li>Leg 45°</li>
+        <li>Agachamento articulado</li>
+        <li>Banco extensor</li>
+        <li>Banco flexor cadeira adutora</li>
+        <li>Mesa flexora</li>
+      </ul>
+    </div>
+
+    <!-- Treino 4 -->
+    <button class="accordion">Treino 4 - Ombros</button>
+    <div class="panel">
+      <ul>
+        <li>Desenvolvimento barra</li>
+        <li>Desenvolvimento halter</li>
+        <li>Elevação lateral polia</li>
+        <li>Elevação lateral livre</li>
+        <li>Elevação frontal uni + bi</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const accordions = document.querySelectorAll(".accordion");
+    accordions.forEach(acc => {
+      acc.addEventListener("click", function () {
+        this.classList.toggle("active");
+        let panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
